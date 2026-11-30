@@ -1,0 +1,40 @@
+/* ---------- Roboto Font ---------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* ---------- Global ---------- */
+
+body,
+html {
+    height: 100%;
+
+    font-family: 'Roboto';
+}
+
+body,
+html,
+h3 {
+    margin: 0;
+}
+
+.layout-container {
+    display: grid;
+    grid-template: 1fr 5fr / 1fr;
+    grid-template-areas:
+        "header"
+        "main";
+
+    height: 100%;
+}
+
+/* ---------- Header ---------- */
+
+header {
+    grid-area: header;
+}
+
+/* ---------- Main ---------- */
+
+main {
+    grid-area: main;
+}
