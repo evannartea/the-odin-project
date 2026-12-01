@@ -19,6 +19,7 @@ function addBookToLibrary(title, author, pages, read) {
     myLibrary.push(book);
 }
 
-addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 295, false);
+addBookToLibrary("The Course of Love", "Alain de Botton", 240, true);
+addBookToLibrary("A Short Stay in Hell", "Steven L. Peck", 104, false);
 
 console.log(myLibrary);
