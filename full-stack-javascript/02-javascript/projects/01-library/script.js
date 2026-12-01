@@ -23,10 +23,10 @@ function addBookToLibrary(title, author, pages, read) {
 function displayBooksOnPage(arr) {
     const bookContainer = document.querySelector(".book-container");
     const bookCard = document.createElement("div");
-    bookCard.className("book-card");
+    bookCard.classList.add("book-card");
 
     for (let i = 0; i < arr.length; i++) {
-
+        bookContainer.appendChild(bookCard);
     }
 }
 
@@ -34,3 +34,4 @@ addBookToLibrary("The Course of Love", "Alain de Botton", 240, true);
 addBookToLibrary("A Short Stay in Hell", "Steven L. Peck", 104, false);
 
 console.log(myLibrary);
+displayBooksOnPage(myLibrary);
