@@ -15,18 +15,19 @@ function Book(id, title, author, pages, read) {
 
 function addBookToLibrary(title, author, pages, read) {
     // take params, create a book then store it in the array
-    const book = new Book(crypto.randomUUID(), title, author, pages, read);
-    myLibrary.push(book);
+    const newBook = new Book(crypto.randomUUID(), title, author, pages, read);
+    myLibrary.push(newBook);
 }
 
 // loop through arr and display each book on page
 function displayBooksOnPage(arr) {
-    const bookContainer = document.querySelector(".book-container");
-    const bookCard = document.createElement("div");
-    bookCard.classList.add("book-card");
+    const bookShelf = document.querySelector(".book-shelf");
 
     for (let i = 0; i < arr.length; i++) {
-        bookContainer.appendChild(bookCard);
+        const book = document.createElement("div");
+        book.classList.add("book");
+        
+        bookShelf.appendChild(book);
     }
 }
 
