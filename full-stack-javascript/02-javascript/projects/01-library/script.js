@@ -24,10 +24,27 @@ function displayBooksOnPage(arr) {
     const bookShelf = document.querySelector(".book-shelf");
 
     for (let i = 0; i < arr.length; i++) {
-        const book = document.createElement("div");
-        book.classList.add("book");
-        
-        bookShelf.appendChild(book);
+        const book = arr[i];
+        const bookEl = document.createElement("div");
+        bookEl.classList.add("book");
+
+        const titleEl = document.createElement("h4");
+        titleEl.textContent = book.title;
+
+        const authorEl = document.createElement("p");
+        authorEl.textContent = `by ${book.author}`;
+
+        const pagesEl = document.createElement("p");
+        pagesEl.textContent = `${book.pages} pages`;
+
+        const readEl = document.createElement("p");
+        readEl.textContent = book.read ? "already read" : "not read yet";
+
+        bookShelf.appendChild(bookEl);
+        bookEl.appendChild(titleEl);
+        bookEl.appendChild(authorEl);
+        bookEl.appendChild(pagesEl);
+        bookEl.appendChild(readEl);
     }
 }
 
