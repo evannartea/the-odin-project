@@ -86,7 +86,7 @@ main {
 dialog[open] {
     display: flex;
     flex-direction: column;
-    
+
     width: 300px;
     height: 300px;
 
@@ -96,6 +96,8 @@ dialog[open] {
     }
 
     border-radius: 1em;
+
+    text-transform: lowercase;
 }
 
 form {
@@ -110,7 +112,6 @@ form label {
     width: 10em;
 
     font-weight: bold;
-    text-transform: lowercase;
 }
 
 form div {
