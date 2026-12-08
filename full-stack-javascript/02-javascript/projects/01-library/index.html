@@ -14,11 +14,33 @@
         <div class="layout-container">
             <header>
                 <h1>myLibrary</h1>
-                <button>+Add Book</button>
+                <button id="add-book-btn">+Add Book</button>
             </header>
             
             <main>
                 <div class="book-shelf"></div>
+
+                <dialog>
+                    <h2>New Book</h2>
+                    <div>
+                        <label for="title">Title</label>
+                        <input type="text" name="title">
+                    </div>
+
+                    <div>
+                        <label for="author">Author</label>
+                        <input type="text" name="author">
+                    </div>
+
+                    <div>
+                        <label for="pages">Pages</label>
+                        <input type="number" name="pages">
+                    </div>
+                    
+                        <label for="read">Read</label>
+                        <input type="checkbox" name="read">
+                    </div>
+                </dialog>
             </main>
         </div>
     </body>
