@@ -20,11 +20,11 @@ function addBookToLibrary(title, author, pages, read) {
 }
 
 // loop through arr and display each book on page
-function displayBooksOnPage(arr) {
+function displayBooksOnPage(books) {
     const bookShelf = document.querySelector(".book-shelf");
 
-    for (let i = 0; i < arr.length; i++) {
-        const book = arr[i];
+    for (let i = 0; i < books.length; i++) {
+        const book = books[i];
         const bookEl = document.createElement("div");
         bookEl.classList.add("book");
 
