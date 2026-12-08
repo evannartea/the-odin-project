@@ -83,9 +83,12 @@ main {
 
 /* ---------- Modal ---------- */
 
-dialog {
-    width: 500px;
-    height: 500px;
+dialog[open] {
+    display: flex;
+    flex-direction: column;
+    
+    width: 300px;
+    height: 300px;
 
     &::backdrop {
         background: hsl(0 0 0 / .5);
@@ -98,18 +101,21 @@ dialog {
 form {
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    flex: 1;
     gap: 1em;
 }
 
 form label {
+    width: 10em;
+
     font-weight: bold;
     text-transform: lowercase;
 }
 
 form div {
     display: flex;
-    flex-direction: column;
-    gap: 0.5em;
+    gap: 1em;
 }
 
 form input {
