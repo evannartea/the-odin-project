@@ -80,3 +80,17 @@ main {
 .book > p {
     text-transform: lowercase;
 }
+
+/* ---------- Modal ---------- */
+
+dialog {
+    width: 500px;
+    height: 500px;
+
+    &::backdrop {
+        background: hsl(0 0 0 / .5);
+        backdrop-filter: blur(5px);
+    }
+
+    border-radius: 1em;
+}
