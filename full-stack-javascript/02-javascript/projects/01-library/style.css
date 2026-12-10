@@ -101,12 +101,16 @@ dialog[open] {
     text-transform: lowercase;
 }
 
-form {
+dialog button {
+    align-self: center;
+
+    width: 100px;
+}
+
+dialog form {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     flex: 1;
-    gap: 1em;
 }
 
 form label {
@@ -115,7 +119,15 @@ form label {
     font-weight: bold;
 }
 
-form div {
+.form-group {
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   flex: 1;
+   gap: 1em;
+}
+
+.form-field {
     display: flex;
     gap: 1em;
 }
@@ -127,4 +139,8 @@ form input {
 
 input[type=number] {
     appearance: textfield;
+}
+
+.form-btn {
+    align-self: center;
 }
