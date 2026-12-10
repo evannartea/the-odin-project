@@ -110,7 +110,7 @@ form {
 }
 
 form label {
-    width: 10em;
+    min-width: 6em;
 
     font-weight: bold;
 }
