@@ -141,6 +141,6 @@ input[type=number] {
     appearance: textfield;
 }
 
-#save-book-btn {
+.form-btn {
     align-self: center;
 }
