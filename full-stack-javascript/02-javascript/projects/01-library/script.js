@@ -1,4 +1,4 @@
-const myLibrary = [];
+let myLibrary = [];
 
 // the constructor
 function Book(id, title, author, pages, read) {
@@ -13,6 +13,15 @@ function Book(id, title, author, pages, read) {
     this.read = read;
 }
 
+function openAddBookModal() {
+    const dialog = document.querySelector("dialog");
+    const openModalBtn = document.querySelector("#open-modal-btn");
+
+    openModalBtn.addEventListener("click", () => {
+        dialog.showModal();
+    })
+}
+
 function addBookToLibrary(title, author, pages, read) {
     // take params, create a book then store it in the array
     const newBook = new Book(crypto.randomUUID(), title, author, pages, read);
@@ -22,6 +31,7 @@ function addBookToLibrary(title, author, pages, read) {
 // loop through arr and display each book on page
 function displayBooksOnPage(books) {
     const bookShelf = document.querySelector(".book-shelf");
+    bookShelf.innerHTML = "";
 
     for (let i = 0; i < books.length; i++) {
         const book = books[i];
@@ -48,8 +58,25 @@ function displayBooksOnPage(books) {
     }
 }
 
-addBookToLibrary("The Course of Love", "Alain de Botton", 240, true);
-addBookToLibrary("A Short Stay in Hell", "Steven L. Peck", 104, false);
+// save book and display on page
+function saveBook() {
+    const form = document.querySelector("form");
 
-console.log(myLibrary);
-displayBooksOnPage(myLibrary);
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const formData = new FormData(form);
+        const book = Object.fromEntries(formData);
+        console.log(book);
+
+        addBookToLibrary(book.title, book.author, book.pages, true);
+        displayBooksOnPage(myLibrary);
+        console.log(myLibrary);
+    })
+}
+
+openAddBookModal();
+saveBook();
+
+// addBookToLibrary("The Course of Love", "Alain de Botton", 240, true);
+// addBookToLibrary("A Short Stay in Hell", "Steven L. Peck", 104, false);
