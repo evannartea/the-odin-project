@@ -59,7 +59,7 @@ function displayBooksOnPage(books) {
 }
 
 // save book and display on page
-function saveBook() {
+function handleBookFormSubmit() {
     const form = document.querySelector("form");
 
     form.addEventListener("submit", (e) => {
@@ -76,7 +76,7 @@ function saveBook() {
 }
 
 openAddBookModal();
-saveBook();
+handleBookFormSubmit;
 
 // addBookToLibrary("The Course of Love", "Alain de Botton", 240, true);
 // addBookToLibrary("A Short Stay in Hell", "Steven L. Peck", 104, false);
