@@ -76,7 +76,7 @@ function handleBookFormSubmit() {
 }
 
 openAddBookModal();
-handleBookFormSubmit;
+handleBookFormSubmit();
 
 // addBookToLibrary("The Course of Love", "Alain de Botton", 240, true);
 // addBookToLibrary("A Short Stay in Hell", "Steven L. Peck", 104, false);
