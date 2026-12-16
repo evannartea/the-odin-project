@@ -1,4 +1,17 @@
 let myLibrary = [];
+const dialog = document.querySelector("dialog");
+const openModalBtn = document.querySelector("#open-modal-btn");
+const closeModalBtn = document.querySelector("#close-modal-btn");
+
+// open modal button
+openModalBtn.addEventListener("click", () => {
+    dialog.showModal();
+})
+
+// close modal button
+closeModalBtn.addEventListener("click", () => {
+    dialog.close();
+})
 
 // the constructor
 function Book(id, title, author, pages, read) {
@@ -11,15 +24,6 @@ function Book(id, title, author, pages, read) {
     this.author = author;
     this.pages = pages;
     this.read = read;
-}
-
-function openAddBookModal() {
-    const dialog = document.querySelector("dialog");
-    const openModalBtn = document.querySelector("#open-modal-btn");
-
-    openModalBtn.addEventListener("click", () => {
-        dialog.showModal();
-    })
 }
 
 function addBookToLibrary(title, author, pages, read) {
@@ -62,20 +66,20 @@ function displayBooksOnPage(books) {
 function handleBookFormSubmit() {
     const form = document.querySelector("form");
 
-    form.addEventListener("submit", (e) => {
-        e.preventDefault();
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
 
         const formData = new FormData(form);
         const book = Object.fromEntries(formData);
         console.log(book);
 
+        // FIXME: make checkbox return false if unchecked
         addBookToLibrary(book.title, book.author, book.pages, true);
         displayBooksOnPage(myLibrary);
         console.log(myLibrary);
     })
 }
 
-openAddBookModal();
 handleBookFormSubmit();
 
 // addBookToLibrary("The Course of Love", "Alain de Botton", 240, true);
