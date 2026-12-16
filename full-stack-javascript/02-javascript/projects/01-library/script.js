@@ -3,12 +3,12 @@ const dialog = document.querySelector("dialog");
 const openModalBtn = document.querySelector("#open-modal-btn");
 const closeModalBtn = document.querySelector("#close-modal-btn");
 
-// open modal button
+// open modal
 openModalBtn.addEventListener("click", () => {
     dialog.showModal();
 })
 
-// close modal button
+// close modal
 closeModalBtn.addEventListener("click", () => {
     dialog.close();
 })
@@ -77,6 +77,9 @@ function handleBookFormSubmit() {
         addBookToLibrary(book.title, book.author, book.pages, true);
         displayBooksOnPage(myLibrary);
         console.log(myLibrary);
+
+        dialog.close();
+        form.reset();
     })
 }
 
