@@ -14,7 +14,7 @@ closeModalBtn.addEventListener("click", () => {
 })
 
 // the constructor
-function Book(id, title, author, pages, read) {
+function Book(id, title, author, pages, read_status) {
     if (!new.target) {
         throw Error("You must use the 'new' operator to call the constructor");
     } 
@@ -23,12 +23,12 @@ function Book(id, title, author, pages, read) {
     this.title = title;
     this.author = author;
     this.pages = pages;
-    this.read = read;
+    this.read_status = read_status;
 }
 
-function addBookToLibrary(title, author, pages, read) {
+function addBookToLibrary(title, author, pages, read_status) {
     // take params, create a book then store it in the array
-    const newBook = new Book(crypto.randomUUID(), title, author, pages, read);
+    const newBook = new Book(crypto.randomUUID(), title, author, pages, read_status);
     myLibrary.push(newBook);
 }
 
