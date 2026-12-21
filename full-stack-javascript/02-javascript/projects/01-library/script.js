@@ -52,7 +52,7 @@ function displayBooksOnPage(books) {
         pagesEl.textContent = `${book.pages} pages`;
 
         const readEl = document.createElement("p");
-        readEl.textContent = book.read ? "already read" : "not read yet";
+        readEl.textContent = book.read_status;
 
         bookShelf.appendChild(bookEl);
         bookEl.appendChild(titleEl);
@@ -73,8 +73,7 @@ function handleBookFormSubmit() {
         const book = Object.fromEntries(formData);
         console.log(book);
 
-        // FIXME: make checkbox return false if unchecked
-        addBookToLibrary(book.title, book.author, book.pages, true);
+        addBookToLibrary(book.title, book.author, book.pages, book.read_status);
         displayBooksOnPage(myLibrary);
         console.log(myLibrary);
 
@@ -82,6 +81,10 @@ function handleBookFormSubmit() {
         form.reset();
     })
 }
+
+// TODO: add button on book's display to remove book from library
+
+// TODO: add button on each book's display to change read status
 
 handleBookFormSubmit();
 
