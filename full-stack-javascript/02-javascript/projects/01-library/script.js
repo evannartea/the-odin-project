@@ -35,12 +35,13 @@ function addBookToLibrary(title, author, pages, read_status) {
 // loop through arr and display each book on page
 function displayBooksOnPage(books) {
     const bookShelf = document.querySelector(".book-shelf");
-    bookShelf.innerHTML = "";
     const READ_STATUS_LABELS = {
         read: "already read",
         reading: "currently reading",
         not_read: "not read yet",
     };
+    
+    bookShelf.innerHTML = "";
 
     for (let i = 0; i < books.length; i++) {
         const book = books[i];
