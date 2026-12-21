@@ -40,7 +40,7 @@ function displayBooksOnPage(books) {
         reading: "currently reading",
         not_read: "not read yet",
     };
-    
+
     bookShelf.innerHTML = "";
 
     for (let i = 0; i < books.length; i++) {
@@ -48,23 +48,14 @@ function displayBooksOnPage(books) {
         const bookEl = document.createElement("div");
         bookEl.classList.add("book");
 
-        const titleEl = document.createElement("h4");
-        titleEl.textContent = book.title;
-
-        const authorEl = document.createElement("p");
-        authorEl.textContent = `by ${book.author}`;
-
-        const pagesEl = document.createElement("p");
-        pagesEl.textContent = `${book.pages} pages`;
-
-        const readEl = document.createElement("p");
-        readEl.textContent = READ_STATUS_LABELS[book.read_status];
-
+        bookEl.innerHTML = `
+            <h4>${book.title}</h4>
+            <p>by ${book.author}</p>
+            <p>${book.pages} pages</p>
+            <p>${READ_STATUS_LABELS[book.read_status]}</p>
+        `;
+        
         bookShelf.appendChild(bookEl);
-        bookEl.appendChild(titleEl);
-        bookEl.appendChild(authorEl);
-        bookEl.appendChild(pagesEl);
-        bookEl.appendChild(readEl);
     }
 }
 
