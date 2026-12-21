@@ -36,6 +36,11 @@ function addBookToLibrary(title, author, pages, read_status) {
 function displayBooksOnPage(books) {
     const bookShelf = document.querySelector(".book-shelf");
     bookShelf.innerHTML = "";
+    const READ_STATUS_LABELS = {
+        read: "already read",
+        reading: "currently reading",
+        not_read: "not read yet",
+    };
 
     for (let i = 0; i < books.length; i++) {
         const book = books[i];
@@ -52,7 +57,7 @@ function displayBooksOnPage(books) {
         pagesEl.textContent = `${book.pages} pages`;
 
         const readEl = document.createElement("p");
-        readEl.textContent = book.read_status;
+        readEl.textContent = READ_STATUS_LABELS[book.read_status];
 
         bookShelf.appendChild(bookEl);
         bookEl.appendChild(titleEl);
