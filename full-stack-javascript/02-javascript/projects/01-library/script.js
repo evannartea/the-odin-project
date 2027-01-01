@@ -47,17 +47,38 @@ function displayBooksOnPage(books) {
         const book = books[i];
         const bookEl = document.createElement("div");
         bookEl.classList.add("book");
-
+        bookEl.dataset.bookId = book.id;
+        
         bookEl.innerHTML = `
             <h4>${book.title}</h4>
             <p>by ${book.author}</p>
             <p>${book.pages} pages</p>
             <p>${READ_STATUS_LABELS[book.read_status]}</p>
+            <button class="remove-book-btn">remove</button>
         `;
-        
+
         bookShelf.appendChild(bookEl);
+        
+        // Button to remove book from library
+        const removeBookBtn = document.querySelectorAll(".remove-book-btn");
+
+        for (let i = 0; i < removeBookBtn.length; i++) {
+            removeBookBtn[i].addEventListener("click", (event) => {
+                const book = event.target.closest(".book");
+                const bookId = book.dataset.bookId;
+
+                const findBook = myLibrary.findIndex((element) => element.id === bookId);
+                myLibrary.splice(findBook, 1);
+
+                console.log(myLibrary);
+
+                book.remove();
+            })
+        }
     }
 }
+
+// TODO: add button on each book's display to change read status
 
 // save book and display on page
 function handleBookFormSubmit() {
@@ -78,10 +99,6 @@ function handleBookFormSubmit() {
         form.reset();
     })
 }
-
-// TODO: add button on book's display to remove book from library
-
-// TODO: add button on each book's display to change read status
 
 handleBookFormSubmit();
 
